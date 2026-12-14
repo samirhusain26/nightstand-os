@@ -1,6 +1,8 @@
-# Subway Board
+# Subway Board (Nightstand OS App)
 
-The bedside home screen for an unlocked Echo Show 8 (1st gen, Android 11). It shows his own photos behind dark glass tiles, a live departure board for the trip set in Settings, music with a sleep timer and sleep sounds, a sunrise alarm, small eyes, and a dim clock at night. Arrivals, service changes and weather come from the MTA and NWS through a feed service that runs inside the app. Nothing needs a phone app.
+The Android bedside home screen inside **Nightstand OS**, built for an unlocked Amazon Echo Show 8 (1st gen, Android 11). It shows your own photos behind dark glass tiles, a live NYC Subway or PATH departure board (optional — toggleable in Settings), music & podcast controls with a sleep timer and six sleep sounds, a sunrise & birdsong alarm, animated RoboEyes, Govee LAN room lights, and an ultra-dim clock at night. Arrivals, service changes, and weather come from the MTA, PATH, Citi Bike, and NWS through a Python 3.11 feed service embedded right inside the APK. Nothing needs a phone app or external server.
+
+> For the full Echo Show 8 unlock, disassembly/BROM, LineageOS 18.1, and installation walkthrough, start at the [repository README](../README.md) or [Step 4 — Installing & Using Nightstand OS](../docs/04-nightstand-os-guide.md).
 
 ![Home on a generated test photo: clock, next alarm, leave-in time, weather and now playing on dark glass, with the Night light pill at the bottom right. Sample data.](docs/qa/echo/home.png)
 
@@ -17,7 +19,7 @@ Swipe left and right between the four pages; the dots at the bottom show where y
 
 The **status pill** shows the first of these that applies: a missed alarm, no Wi-Fi, a running timer, the sleep timer, the next alarm.
 
-- **Home:** his photos, changing every 5 minutes by default, under glass tiles for the train, the weather and the music. The clock has three faces: Bold, Light and Analog. Each tile can be turned off in Settings. Tap the train tile for Subway, the weather tile for the weather sheet, the music tile for Music and the status pill for Clock. The **Night light** pill at the bottom right opens the night light in one tap. On a commute morning with rain, a storm or snow in the forecast, one line shows at the bottom left, such as "Rain around 8, take the umbrella"; tap it for the hourly forecast. On any other day nothing shows there. Long-press the bare photo to hide it; a snackbar under the tiles offers Undo. With no photos, Home shows a gradient and an Add photos pill.
+- **Home:** your photos, changing every 5 minutes by default, under glass tiles for the train, the weather and the music. The clock has three faces: Bold, Light and Analog. Each tile can be turned off in Settings. Tap the train tile for Subway, the weather tile for the weather sheet, the music tile for Music and the status pill for Clock. The **Night light** pill at the bottom right opens the night light in one tap. On a commute morning with rain, a storm or snow in the forecast, one line shows at the bottom left, such as "Rain around 8, take the umbrella"; tap it for the hourly forecast. On any other day nothing shows there. Long-press the bare photo to hide it; a snackbar under the tiles offers Undo. With no photos, Home shows a gradient and an Add photos pill.
 - **Subway:** the departure board and the offline route map, with the two nearest Citi Bike docks. The Citi Bike strip is a readout: tapping it opens nothing. The map follows the room: cream by day, tinted navy when the room is dim. Settings → Trip → Map can force Light or Dark. Saved trips switch with one tap on the station name (a small arrow after it): a list of saved trips opens and a tap on another changes the trip by hand, never by itself. A PATH station is chosen like a subway one (type its name or "PATH"): the board shows PATH's mark, each train in its line colour (two colours for a train via Hoboken), and an alert in the usual notice pill with the leave time kept. A PATH trip can also name the stop where you get off, and the board then says when the train should reach it ("Arrives 23 St about 8:28"). When PATH's live times are missing it shows timetable times, marked as such, with no chime.
 - **Music:** what's playing in YouTube Music or over Bluetooth, with controls and a sleep timer (15, 30, 45, 60 or 90 minutes, fading at the end). Something long (20 minutes or more, when the player allows seeking) gets back 15 s and forward 30 s buttons, a progress line you can tap, times in hours and a two-line title; a **Podcasts** button opens YouTube Music's podcast shows, or else just the app. Six chips start **sleep sounds**: Thunderstorm, Rain, Stream, Night forest and Ocean waves are recordings built into the app, and Fan is a low hiss generated on the Echo. They take audio focus, so other music pauses, and they end with the sleep timer. The first time, the page asks for music access (Android's notification-listener permission).
 - **Clock:** alarm cards with switches and **Add alarm**, a countdown timer, **Find my phone** and **Night light**. Find my phone opens Google's Find Hub (the app if it is installed, otherwise the browser).
@@ -74,13 +76,13 @@ The gear opens one full-screen page: sections on the left, the chosen section on
 
 ## Photos
 
-His photos never enter this repo, the APK or the tests.
+Personal photos never enter this repo, the APK or the tests.
 
-- **Add photos** (Settings → Photos, the welcome list, or the Add photos pill) opens a page with a QR code, three lines of instructions and live thumbnails. He scans the code with his phone's camera and picks photos in the phone's browser. No app is needed on either side.
+- **Add photos** (Settings → Photos, the welcome list, or the Add photos pill) opens a page with a QR code, three lines of instructions and live thumbnails. Scan the code with your phone's camera and pick photos in the phone's browser. No app is needed on either side.
 - The code holds a link on the Echo's Wi-Fi address with a random token that changes each time the page opens. The upload server runs only while that page is open, plus 60 seconds for uploads in flight, and stops after 10 idle minutes. Any other path is a 404, and it never serves a file from the Echo.
 - It takes JPEG, PNG, WebP and HEIF, up to 40 MB each and 200 per visit. Each photo goes through the same import as the adb inbox: duplicates are dropped, it is cropped to 1280 × 800 around faces, and a blurred copy is made for the glass. The original is left alone. The library holds up to 500 photos.
 - If no phone connects within 30 seconds, the page suggests putting the phone on the same Wi-Fi.
-- The starter set goes in over adb with `tools/push_starter_photos.sh`. It lives outside the repo.
+- You can also bulk-load a local folder of photos over adb with `tools/push_starter_photos.sh /path/to/photos`.
 
 ## Permissions
 
@@ -88,14 +90,15 @@ The app asks for these: internet and network state, install packages (for Update
 
 ## Set up the Echo
 
-[docs/HANDOFF.md](docs/HANDOFF.md) has the full steps: install over adb, make Subway Board the Home app, grant its permissions, load the starter photos, and the card for him. In short:
+See [Step 4 — Installing & Using Nightstand OS](../docs/04-nightstand-os-guide.md) for the complete walkthrough (including prebuilt APK downloads and clean factory-reset steps). In short:
 
 ```sh
 adb install -r dist/SubwayBoard.apk
 adb shell cmd package set-home-activity nyc.subway.board/.MainActivity
 adb shell cmd notification allow_listener nyc.subway.board/nyc.subway.board.MediaWatcher
 adb shell pm grant nyc.subway.board android.permission.RECORD_AUDIO
-tools/push_starter_photos.sh ../starter-photos
+# Optional bulk photo upload:
+# tools/push_starter_photos.sh /path/to/photos
 ```
 
 ### Push builds over Wi-Fi
@@ -110,7 +113,7 @@ android/build.sh && android/push.sh   # set the build exports first (see Build a
 
 ## Update the app
 
-Open **Settings → Update app → Download latest update**. When the download is ready, tap **Install update**, then confirm **Install** on Android's screen. Installing over the existing app keeps his trip, alarms, photos and preferences.
+Open **Settings → About & update → Update app → Download latest update**. When the download is ready, tap **Install update**, then confirm **Install** on Android's screen. Installing over the existing app keeps your trip, alarms, photos and preferences.
 
 ## Reading the board
 
@@ -150,7 +153,7 @@ The APK includes both geographic map scales. See [offline map sources and regene
 
 The APK includes the native Android app, the station catalog, the Inter typeface and an embedded Python feed service. It targets the Echo's 32-bit ARM userland only (`armeabi-v7a`), and the minimum Android version is 11 (API 30). Version 2.1.0 is build 10. The build uses JDK 17 or 21, Android SDK platform and build tools 36, and Python 3.11. The release script requires the original local signing key and checks its public SHA-256 fingerprint before promoting the APK. Supply the keystore password through `SUBWAY_SIGN_STORE_PASSWORD` from your local credential store. Set `SUBWAY_SIGN_KEY_PASSWORD` when different. `SUBWAY_KEYSTORE` and `SUBWAY_KEY_ALIAS` can select a different location or alias for the same key. `SUBWAY_APK_OUTPUT` selects a candidate output path.
 
-Run every build and test command directly, with the same exports, so every agent shares one Gradle cache. The Android tools are on this Mac's own disk (since 2026-12-12 nothing goes through `dev-storage`, and no external drive is needed). The build needs Homebrew `openjdk@17`; Android Studio's bundled JDK 25 is rejected.
+The build uses JDK 17 or 21, Android SDK platform and build tools 36, and Python 3.11 (Android Studio's bundled JDK 25+ is rejected by Gradle/AGP 8.5.2). Set `JAVA_HOME`, `ANDROID_HOME` (and `ANDROID_SDK_ROOT`), and optionally `GRADLE_USER_HOME` for your machine (example macOS Homebrew paths below):
 
 ```sh
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home PATH="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin:$PATH"
@@ -161,6 +164,8 @@ uv run --python 3.11 --with-requirements server/requirements.txt python -m unitt
 bash android/tests/run.sh
 android/lint.sh   # calls newer than Android 11 (the host tests run at API 35 and miss them)
 ```
+
+*(Contributors without the original release signing keystore can build a debug APK with `cd android && CHAQUOPY_BUILD_PYTHON="$(uv python find 3.11)" ./gradlew assembleDebug`.)*
 
 Quick checks run the Java policy and Python service suites; the full set adds atlas generation and the native-graphics Android host tests (host prerequisites in [visual QA](docs/qa/README.md)):
 
@@ -178,11 +183,11 @@ Version 1.4.0 passed 78 service tests, 4 atlas tests, 36 Android host tests and 
 
 For future releases, increase `versionCode` and update `versionName` in `android/app/build.gradle`, then build with the original signing key. Compare the signing certificate to the previous release with `apksigner verify --print-certs`. Publish a GitHub Release in the public [Nightstand OS repository](https://github.com/samirhusain26/nightstand-os) for the tested code, attach `dist/SubwayBoard.apk` with the filename **SubwayBoard.apk**, and mark the release as latest. The same Settings button will pick it up.
 
-See [visual QA](docs/qa/) for rendered examples. The sample screenshots use controlled predictions and generated photos. The on-device acceptance list is in [docs/HANDOFF.md](docs/HANDOFF.md). The checks for the calmer board (power cut, QR upload from a real phone, Find Hub, light sensor, eye frame rate, memory, sleep sounds) and their results are in the "Calmer board device pass" section of `docs/qa/echo-device-notes.md`. The step-by-step test of the 2026-12 feedback round (sunrise, birdsong, the light screen, sounds, podcasts, eye moods, PATH and lights) is [docs/qa/device-test-plan.md](docs/qa/device-test-plan.md); the choices still open for the owner are in [docs/OWNER-QUESTIONS.md](docs/OWNER-QUESTIONS.md).
+See [visual QA](docs/qa/) for rendered host examples and the full Robolectric/policy/Python test suite documentation. The sample screenshots use controlled predictions and generated photos.
 
 ## License and credits
 
-Subway Board is GPL-3.0 (see [LICENSE](LICENSE)), because its mascot is a port of [RoboEyes](https://github.com/FluxGarage/RoboEyes) © Dennis Hoelscher, FluxGarage, GPL-3.0. It bundles the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Symbols](https://fonts.google.com/icons) icons (Apache-2.0); their licences ship in `android/src/main/res/raw/`. The Tabler Icons licence (MIT) also ships there; the board's icons are Material Symbols. The sleep and wake sounds are recordings by the U.S. National Park Service (public domain), "AMB Rain Loop 2" by XeonFolf (CC0) and "Oceanwavescrushing" by Luftrum (CC BY 3.0), each cut to a loop; their sources and terms are in `android/src/main/res/raw/sounds_credits.txt`, and how they were chosen is in [docs/qa/sound-samples/](docs/qa/sound-samples/index.md). The list of Govee models the board can dim and colour comes from [govee-local-api](https://github.com/Galorhallen/govee-local-api) (Apache-2.0). PATH station numbers and positions come from the Port Authority's published timetable file.
+Subway Board (Nightstand OS) is **GNU GPL v3.0** (see [LICENSE](LICENSE) and the root [CREDITS.md](../CREDITS.md)), because its mascot is a port of [RoboEyes](https://github.com/FluxGarage/RoboEyes) © Dennis Hoelscher, FluxGarage, GPL-3.0. It bundles the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License 1.1) and [Material Symbols](https://fonts.google.com/icons) icons (Apache-2.0); their licenses ship in `android/src/main/res/raw/`. The Tabler Icons license (MIT) also ships there; the board's icons are Material Symbols. The built-in sleep and wake sounds are recordings by J. Job / U.S. National Park Service (public domain), U.S. National Park Service Mojave Sound Gallery (public domain), stephan via PDSounds / Wikimedia Commons (public domain), Extemporalist / Wikimedia Commons (CC0), and RandomMind / OpenGameArt (CC0), each cut to a seamless loop; their exact sources and terms are in [`android/src/main/res/raw/sounds_credits.txt`](android/src/main/res/raw/sounds_credits.txt), and candidate comparisons are in [docs/qa/sound-samples/](docs/qa/sound-samples/index.md). The list of Govee LAN models and capabilities comes from [govee-local-api](https://github.com/Galorhallen/govee-local-api) (Apache-2.0). PATH station numbers and positions come from the Port Authority's published timetable file.
 
 ### Prior APK verification (Moto, 1.x)
 

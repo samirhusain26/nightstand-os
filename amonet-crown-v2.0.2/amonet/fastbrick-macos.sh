@@ -1,6 +1,18 @@
-#!/opt/homebrew/bin/bash
+#!/usr/bin/env bash
 
 set -e
+
+# Requires Bash 4+ for associative arrays (declare -A). macOS ships Bash 3.2 at /bin/bash,
+# so re-exec under Homebrew Bash if available.
+if (( BASH_VERSINFO[0] < 4 )); then
+    for cand in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+        if [ -x "$cand" ]; then
+            exec "$cand" "$0" "$@"
+        fi
+    done
+    echo "Error: Bash 4+ is required (macOS default is 3.2). Install with: brew install bash" >&2
+    exit 1
+fi
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 cd "$SCRIPT_DIR"
@@ -12,8 +24,41 @@ fi
 
 . "$SCRIPT_DIR/profile.sh"
 
-FASTBOOT="/Volumes/DevScratch/android/sdk/platform-tools/fastboot"
-TIMEOUT="/opt/homebrew/bin/gtimeout"
+FASTBOOT=""
+for cand in \
+    "${FASTBOOT_BIN:-}" \
+    "$(command -v fastboot 2>/dev/null || true)" \
+    "/opt/homebrew/bin/fastboot" \
+    "/usr/local/bin/fastboot" \
+    "/opt/homebrew/share/android-commandlinetools/platform-tools/fastboot" \
+    "$HOME/Library/Android/sdk/platform-tools/fastboot"
+do
+    if [ -n "$cand" ] && [ -x "$cand" ]; then
+        FASTBOOT="$cand"
+        break
+    fi
+done
+if [ -z "$FASTBOOT" ]; then
+    echo "Error: fastboot binary not found. Install with: brew install --cask android-platform-tools" >&2
+    exit 1
+fi
+
+TIMEOUT=""
+for cand in \
+    "$(command -v gtimeout 2>/dev/null || true)" \
+    "$(command -v timeout 2>/dev/null || true)" \
+    "/opt/homebrew/bin/gtimeout" \
+    "/usr/local/bin/gtimeout"
+do
+    if [ -n "$cand" ] && [ -x "$cand" ]; then
+        TIMEOUT="$cand"
+        break
+    fi
+done
+if [ -z "$TIMEOUT" ]; then
+    echo "Error: GNU timeout (gtimeout) not found. Install with: brew install coreutils" >&2
+    exit 1
+fi
 
 declare -A DEVICE_MAP
 DEVICE_MAP["CRONOS"]="Echo Show 5 2nd Generation - 2021"
@@ -60,11 +105,14 @@ if [ -n "$LK_BUILD_DESC" ]; then
     done
 fi
 
-echo "Payload: $FULL_IMAGE ($(stat -f%z "$FULL_IMAGE") bytes)"
 if [ ! -f "$FULL_IMAGE" ]; then
-    echo "Error: Payload file not found: $FULL_IMAGE"
+    echo "Error: Payload file not found: $FULL_IMAGE" >&2
+    echo "Note: fastbrick.img (~114 MB) exceeds GitHub's file limit and is not stored in git." >&2
+    echo "Download amonet-crown-v2.0.2.zip from the XDA Echo Show 8 (crown) unlock thread and copy" >&2
+    echo "amonet/bin/fastbrick.img into this directory, or use the BROM TP30 method (see docs/02-disassembly-and-brom-unlock.md)." >&2
     exit 1
 fi
+echo "Payload: $FULL_IMAGE ($(stat -f%z "$FULL_IMAGE") bytes)"
 
 echo "Sending payload with fastboot -S 512M (max 5 attempts)..."
 attempt=1

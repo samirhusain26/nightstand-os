@@ -1,6 +1,6 @@
 # Echo Show previews
 
-The [Echo previews](echo/) are 1280 × 800 host renders of the production views at the Echo Show 8's 961 × 600 dp, tvdpi (`w961dp-h600dp-land-tvdpi`). Pages with photos use generated stand-in photos (a sky gradient over a block skyline), never his photos. Every Echo host test writes its PNG to the output folder. The names are:
+The [Echo previews](echo/) are 1280 × 800 host renders of the production views at the Echo Show 8's 961 × 600 dp, tvdpi (`w961dp-h600dp-land-tvdpi`). Pages with photos use generated stand-in photos (a sky gradient over a block skyline), never personal photos. Every Echo host test writes its PNG to the output folder. The names are:
 
 - Home: `echo-home-*` (bright photo, dark photo, no photos, light and analog faces, two tiles, clock only, `page-dots` for Home inside the page host with the dots under the Night light pill's band, `message` and `long-message` for the Snackbar in that band, `umbrella` and `umbrella-dark` for the umbrella line in that band)
 - Subway: `echo-subway`, `echo-subway-day-map`, `echo-subway-night-map`, `echo-subway-no-bikes`; the notice states `board-checking-service`, `board-train-times-only` and `home-train-times-only` (host-drawn, Echo size)
@@ -40,9 +40,9 @@ Python: `server/test_*.py` (service; `test_path_trains.py` runs from the saved P
 
 Lint for calls newer than Android 11, which the host tests (API 35) miss: `android/lint.sh` ("Lint NewApi passed.").
 
-None of these touch a real Echo. The checks that need the device are in [echo-device-notes.md](echo-device-notes.md); the step-by-step test of the 2026-12 feedback round on one Echo is [device-test-plan.md](device-test-plan.md).
+None of these touch a real Echo.
 
-Robolectric 4.16.1 can't run on JDK 27 (`Unsupported class file major version 71`). On the owner's Mac, run the host tests with the same Homebrew JDK 17 as the build (the exports under Reproduce). The harness passes `--add-opens java.base/java.io=ALL-UNNAMED` so `BitmapFactory.decodeFile` works on JDK 17 and newer.
+Robolectric 4.16.1 cannot run on JDK 27 (`Unsupported class file major version 71`); run the host tests with JDK 17 or 21. The harness passes `--add-opens java.base/java.io=ALL-UNNAMED` so `BitmapFactory.decodeFile` works on JDK 17 and newer.
 
 # Landscape board previews
 
@@ -67,7 +67,7 @@ These 1280 × 720 PNGs were rendered on the Mac from the production Android view
 
 ## Reproduce
 
-Use a JDK 21 or later, Maven 3.9, unzip and Android SDK platform 35 or 36. Set `JAVA_HOME` and `ANDROID_HOME`. Set `MAVEN` if the executable is outside PATH. The first run retrieves the test dependencies and instrumented Android framework. `SUBWAY_QA_CACHE` can point at a dedicated cache folder; give each thread its own so they do not overwrite each other's classes. On the owner's Mac, set the exports from the workspace `AGENTS.md` and run directly from the project directory (no external drive, no `dev-storage`).
+Use a JDK 17 or 21, Maven 3.9, unzip and Android SDK platform 35 or 36. Set `JAVA_HOME` and `ANDROID_HOME`. Set `MAVEN` if the executable is outside PATH. The first run retrieves the test dependencies and instrumented Android framework. `SUBWAY_QA_CACHE` can point at a dedicated cache folder so parallel runs do not overwrite each other's classes. Example on macOS with Homebrew OpenJDK 17 and Android command-line tools:
 
 ```sh
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home PATH="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin:$PATH"

@@ -1,6 +1,9 @@
 .DS_Store
 *.log
 sqlite_mcp_server.db
+__pycache__/
+*.pyc
+.venv/
 
 # Local MCP / brainstorm runtime state
 .playwright-mcp/

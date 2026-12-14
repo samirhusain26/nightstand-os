@@ -4,7 +4,16 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR/modules"
 
-exec uv run --with pyserial python3 -u -c '
+if command -v uv >/dev/null 2>&1; then
+    PY_CMD=(uv run --no-project --with pyserial python3 -u -c)
+elif python3 -c "import serial" >/dev/null 2>&1; then
+    PY_CMD=(python3 -u -c)
+else
+    echo "Error: either 'uv' (https://docs.astral.sh/uv/) or Python 3 with 'pyserial' ('pip3 install pyserial') is required." >&2
+    exit 1
+fi
+
+exec "${PY_CMD[@]}" '
 import sys, time
 import common, main
 

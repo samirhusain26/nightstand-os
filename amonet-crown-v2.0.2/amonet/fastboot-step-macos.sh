@@ -6,10 +6,12 @@ cd "$SCRIPT_DIR"
 
 FASTBOOT=""
 for cand in \
+    "${FASTBOOT_BIN:-}" \
     "$(command -v fastboot 2>/dev/null || true)" \
-    "/Volumes/DevScratch/android/sdk/platform-tools/fastboot" \
-    "$HOME/Library/Android/sdk/platform-tools/fastboot" \
-    "$HOME/Library/Android/sdk.before-devscratch-20261113/platform-tools/fastboot"
+    "/opt/homebrew/bin/fastboot" \
+    "/usr/local/bin/fastboot" \
+    "/opt/homebrew/share/android-commandlinetools/platform-tools/fastboot" \
+    "$HOME/Library/Android/sdk/platform-tools/fastboot"
 do
     if [ -n "$cand" ] && [ -x "$cand" ]; then
         FASTBOOT="$cand"
@@ -18,7 +20,7 @@ do
 done
 
 if [ -z "$FASTBOOT" ]; then
-    echo "Error: fastboot binary not found." >&2
+    echo "Error: fastboot binary not found. Install Android Platform-Tools (e.g. 'brew install --cask android-platform-tools') or set FASTBOOT_BIN." >&2
     exit 1
 fi
 

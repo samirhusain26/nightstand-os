@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="Echo Show 8 (1st Gen, crown) Unlock and Nightstand OS Installation Flowchart">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #94a3b8; }
+      .card { fill: #1e293b; stroke-width: 2; }
+      .card-cyan { stroke: #38bdf8; }
+      .card-green { stroke: #34d399; }
+      .card-amber { stroke: #fbbf24; }
+      .card-purple { stroke: #a78bfa; }
+      .h { font: 700 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f8fafc; }
+      .b { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .code { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7dd3fc; }
+      .tag { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; letter-spacing: 0.4px; }
+      .edge-label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .line-green { fill: none; stroke: #34d399; stroke-width: 2.5; }
+      .line-amber { fill: none; stroke: #fbbf24; stroke-width: 2.5; }
+      .line-cyan { fill: none; stroke: #38bdf8; stroke-width: 2.5; }
+    </style>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="740" rx="16"/>
+
+  <!-- Header -->
+  <text x="36" y="46" class="title">Echo Show 8 (1st Gen, crown) → Nightstand OS Roadmap</text>
+  <text x="36" y="69" class="subtitle">Keep the Echo OFF Wi-Fi until unlocked. Choose Path A (software-only) or Path B (TP30 BootROM) based on your LK build date.</text>
+  <line x1="36" y1="86" x2="1084" y2="86" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Step 1: Fastboot check -->
+  <rect class="card card-cyan" x="210" y="104" width="700" height="94" rx="12"/>
+  <rect x="228" y="118" width="74" height="22" rx="6" fill="#38bdf8"/>
+  <text x="265" y="133" text-anchor="middle" class="tag">STEP 1</text>
+  <text x="314" y="135" class="h">Inspect Model &amp; Bootloader in Stock Fastboot</text>
+  <text x="228" y="160" class="b">Hold Volume Down (−) + plug DC power • Connect Micro-USB data cable</text>
+  <text x="228" y="182" class="code">fastboot getvar product → CROWN   |   fastboot getvar lk_build_desc</text>
+
+  <!-- Branch Arrows from Step 1 -->
+  <path class="line-green" d="M 400 198 L 400 226 L 270 226 L 270 256" marker-end="url(#arrow-green)"/>
+  <path class="line-amber" d="M 720 198 L 720 226 L 840 226 L 840 256" marker-end="url(#arrow-amber)"/>
+
+  <!-- Branch Labels -->
+  <rect x="95" y="213" width="350" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="270" y="229" text-anchor="middle" class="edge-label">LK from 2024 or earlier (Fire OS ≤ 6574.1)</text>
+
+  <rect x="665" y="213" width="350" height="24" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="840" y="229" text-anchor="middle" class="edge-label">LK from 2026+ (Fire OS ≥ 6575.1, patched)</text>
+
+  <!-- Path A: Software Fastbrick -->
+  <rect class="card card-green" x="36" y="260" width="496" height="176" rx="12"/>
+  <rect x="54" y="276" width="166" height="22" rx="6" fill="#34d399"/>
+  <text x="137" y="291" text-anchor="middle" class="tag">PATH A • NO TEARDOWN</text>
+  <text x="232" y="293" class="h">Software Unlock (fastbrick)</text>
+  <text x="54" y="320" class="b">1. Download amonet-crown-v2.0.2.zip from XDA and place</text>
+  <text x="54" y="339" class="b">   fastbrick.img (~114 MB) into amonet-crown-v2.0.2/amonet/bin/</text>
+  <text x="54" y="366" class="code">Linux: sudo ./fastbrick.sh</text>
+  <text x="54" y="386" class="code">macOS: ./fastbrick-macos.sh   (uses fastboot -S 512M)</text>
+  <text x="54" y="414" class="b">→ Flashes amonet v2 + TWRP 3.7.0_9-0 and reboots into TWRP</text>
+
+  <!-- Path B: Hardware BROM TP30 -->
+  <rect class="card card-amber" x="560" y="260" width="524" height="176" rx="12"/>
+  <rect x="578" y="276" width="186" height="22" rx="6" fill="#fbbf24"/>
+  <text x="671" y="291" text-anchor="middle" class="tag">PATH B • HARDWARE BROM</text>
+  <text x="776" y="293" class="h">Disassembly + TP30 Short</text>
+  <text x="578" y="320" class="b">1. Open shell, lift speaker box, flip MLB shields-down on mat</text>
+  <text x="578" y="339" class="b">2. Keep I/O Board connected via CROWN IO-MLB (J44) ribbon</text>
+  <text x="578" y="358" class="b">3. Short TP30 ↔ GND shield + plug DC power → 0e8d:0003</text>
+  <text x="578" y="384" class="code">2a: ./bootrom-step-macos.sh  (Linux: sudo ./bootrom-step.sh)</text>
+  <text x="578" y="404" class="code">2b: ./fastboot-step-macos.sh (Linux: sudo ./fastboot-step.sh)</text>
+  <text x="578" y="424" class="b">→ Unlocks 2 GB RAM, flashes TWRP 3.7.0_9-0, then reassemble</text>
+
+  <!-- Merge arrows into Step 3 -->
+  <path class="line-green" d="M 284 436 L 284 466 L 545 466 L 545 486" marker-end="url(#arrow-cyan)"/>
+  <path class="line-amber" d="M 822 436 L 822 466 L 575 466 L 575 486" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Step 3: TWRP Backup + LineageOS -->
+  <rect class="card card-cyan" x="76" y="490" width="968" height="96" rx="12"/>
+  <rect x="94" y="504" width="74" height="22" rx="6" fill="#38bdf8"/>
+  <text x="131" y="519" text-anchor="middle" class="tag">STEP 3</text>
+  <text x="180" y="521" class="h">In TWRP 3.7.0_9-0: Back Up Stock Fire OS → Flash LineageOS 18.1 + Optional GApps</text>
+  <text x="94" y="546" class="b">• Back up unique partitions (boot0/1, kb, dkb, persist, system) with SHA-256 verification BEFORE wiping</text>
+  <text x="94" y="568" class="b">• Push ROM + MindTheGapps (32-bit ARM) to /sdcard/ • Flash • Set persist.echo.ks_install=0 &amp; Wi-Fi ADB (5555)</text>
+
+  <!-- Arrow Step 3 -> Step 4 -->
+  <path class="line-cyan" d="M 560 586 L 560 614" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Step 4: Nightstand OS -->
+  <rect class="card card-purple" x="76" y="618" width="968" height="98" rx="12"/>
+  <rect x="94" y="632" width="74" height="22" rx="6" fill="#a78bfa"/>
+  <text x="131" y="647" text-anchor="middle" class="tag">STEP 4</text>
+  <text x="180" y="649" class="h">Install Nightstand OS (SubwayBoard.apk) &amp; Set as Home Screen</text>
+  <text x="94" y="674" class="code">adb install -r SubwayBoard.apk  •  set-home-activity  •  allow_listener MediaWatcher  •  grant RECORD_AUDIO</text>
+  <text x="94" y="698" class="b">→ Upload photos via phone QR code • Configure alarms, transit &amp; Govee lights • Future updates install over Wi-Fi</text>
+</svg>

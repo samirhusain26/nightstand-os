@@ -14,8 +14,7 @@ needs to hear them before they count as final.
 
 ## How each file was made
 
-The recipe in [sleep-sounds.md](../../research/sleep-sounds.md), section E, with three changes that the measurements
-asked for:
+Each loop uses `prepare.py` in this folder with three rules that measurements asked for:
 
 1. **The stretch** is picked by rule from per-second levels in three bands (everything, above 2 kHz, below 200 Hz), not
    by eye. The rule is named for each candidate.
