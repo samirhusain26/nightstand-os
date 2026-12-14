@@ -1,0 +1,646 @@
+{
+ "stations": [
+  {
+   "id": "26733",
+   "code": "NWK",
+   "name": "Newark",
+   "area": "Newark",
+   "lat": 40.73454,
+   "lon": -74.16375,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26733N",
+     "name": "Newark",
+     "direction": "N"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734"
+    ]
+   },
+   "colors": [
+    "D93A30"
+   ]
+  },
+  {
+   "id": "26729",
+   "code": "HAR",
+   "name": "Harrison",
+   "area": "Harrison",
+   "lat": 40.73942,
+   "lon": -74.15587,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26729N",
+     "name": "Harrison",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26729S",
+     "name": "Harrison",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734"
+    ],
+    "S": [
+     "26733"
+    ]
+   },
+   "colors": [
+    "D93A30"
+   ]
+  },
+  {
+   "id": "26731",
+   "code": "JSQ",
+   "name": "Journal Square",
+   "area": "Jersey City",
+   "lat": 40.73301,
+   "lon": -74.06289,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26731N",
+     "name": "Journal Square",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26731S",
+     "name": "Journal Square",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734",
+     "26724"
+    ],
+    "S": [
+     "26733"
+    ]
+   },
+   "colors": [
+    "D93A30",
+    "FF9900"
+   ]
+  },
+  {
+   "id": "26728",
+   "code": "GRV",
+   "name": "Grove St",
+   "area": "Jersey City",
+   "lat": 40.71966,
+   "lon": -74.04245,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26728N",
+     "name": "Grove St",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26728S",
+     "name": "Grove St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734",
+     "26724"
+    ],
+    "S": [
+     "26733",
+     "26731"
+    ]
+   },
+   "colors": [
+    "D93A30",
+    "FF9900"
+   ]
+  },
+  {
+   "id": "26727",
+   "code": "EXP",
+   "name": "Exchange Place",
+   "area": "Jersey City",
+   "lat": 40.71676,
+   "lon": -74.03238,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26727N",
+     "name": "Exchange Place",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26727S",
+     "name": "Exchange Place",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734"
+    ],
+    "S": [
+     "26733",
+     "26730"
+    ]
+   },
+   "colors": [
+    "D93A30",
+    "65C100"
+   ]
+  },
+  {
+   "id": "26734",
+   "code": "WTC",
+   "name": "World Trade Center",
+   "area": "Manhattan",
+   "lat": 40.71271,
+   "lon": -74.01193,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26734S",
+     "name": "World Trade Center",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "S": [
+     "26733",
+     "26730"
+    ]
+   },
+   "colors": [
+    "D93A30",
+    "65C100"
+   ]
+  },
+  {
+   "id": "26732",
+   "code": "NEW",
+   "name": "Newport",
+   "area": "Jersey City",
+   "lat": 40.72699,
+   "lon": -74.03383,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26732N",
+     "name": "Newport",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26732S",
+     "name": "Newport",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26724",
+     "26734"
+    ],
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "65C100"
+   ]
+  },
+  {
+   "id": "26730",
+   "code": "HOB",
+   "name": "Hoboken",
+   "area": "Hoboken",
+   "lat": 40.73586,
+   "lon": -74.02922,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26730N",
+     "name": "Hoboken",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26730S",
+     "name": "Hoboken",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26734",
+     "26724"
+    ],
+    "S": [
+     "26731"
+    ]
+   },
+   "colors": [
+    "65C100",
+    "4D92FB"
+   ]
+  },
+  {
+   "id": "26726",
+   "code": "CHR",
+   "name": "Christopher St",
+   "area": "Manhattan",
+   "lat": 40.73295,
+   "lon": -74.00707,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26726N",
+     "name": "Christopher St",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26726S",
+     "name": "Christopher St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26724"
+    ],
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "4D92FB"
+   ]
+  },
+  {
+   "id": "26725",
+   "code": "09S",
+   "name": "9 St",
+   "area": "Manhattan",
+   "lat": 40.73424,
+   "lon": -73.9991,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26725N",
+     "name": "9 St",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26725S",
+     "name": "9 St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26724"
+    ],
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "4D92FB"
+   ]
+  },
+  {
+   "id": "26722",
+   "code": "14S",
+   "name": "14 St",
+   "area": "Manhattan",
+   "lat": 40.73735,
+   "lon": -73.99684,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26722N",
+     "name": "14 St",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26722S",
+     "name": "14 St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26724"
+    ],
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "4D92FB"
+   ]
+  },
+  {
+   "id": "26723",
+   "code": "23S",
+   "name": "23 St",
+   "area": "Manhattan",
+   "lat": 40.7429,
+   "lon": -73.99278,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "N": "New York",
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "N",
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26723N",
+     "name": "23 St",
+     "direction": "N"
+    },
+    {
+     "stop_id": "26723S",
+     "name": "23 St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "N": [
+     "26724"
+    ],
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "4D92FB"
+   ]
+  },
+  {
+   "id": "26724",
+   "code": "33S",
+   "name": "33 St",
+   "area": "Manhattan",
+   "lat": 40.74912,
+   "lon": -73.98827,
+   "routes": [
+    "PATH"
+   ],
+   "directions": {
+    "S": "New Jersey"
+   },
+   "routeDirections": {
+    "PATH": [
+     "S"
+    ]
+   },
+   "platforms": [
+    {
+     "stop_id": "26724S",
+     "name": "33 St",
+     "direction": "S"
+    }
+   ],
+   "terminals": {
+    "S": [
+     "26731",
+     "26730"
+    ]
+   },
+   "colors": [
+    "FF9900",
+    "4D92FB"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "name": "Newark – World Trade Center",
+   "colors": [
+    "D93A30"
+   ],
+   "stops": [
+    "26733",
+    "26729",
+    "26731",
+    "26728",
+    "26727",
+    "26734"
+   ]
+  },
+  {
+   "name": "Journal Square – 33 St",
+   "colors": [
+    "FF9900"
+   ],
+   "stops": [
+    "26731",
+    "26728",
+    "26732",
+    "26726",
+    "26725",
+    "26722",
+    "26723",
+    "26724"
+   ]
+  },
+  {
+   "name": "Hoboken – World Trade Center",
+   "colors": [
+    "65C100"
+   ],
+   "stops": [
+    "26730",
+    "26732",
+    "26727",
+    "26734"
+   ]
+  },
+  {
+   "name": "Hoboken – 33 St",
+   "colors": [
+    "4D92FB"
+   ],
+   "stops": [
+    "26730",
+    "26726",
+    "26725",
+    "26722",
+    "26723",
+    "26724"
+   ]
+  },
+  {
+   "name": "Journal Square – 33 St via Hoboken",
+   "colors": [
+    "4D92FB",
+    "FF9900"
+   ],
+   "stops": [
+    "26731",
+    "26728",
+    "26732",
+    "26730",
+    "26726",
+    "26725",
+    "26722",
+    "26723",
+    "26724"
+   ]
+  }
+ ]
+}

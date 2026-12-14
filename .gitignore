@@ -1,0 +1,20 @@
+.DS_Store
+*.log
+sqlite_mcp_server.db
+
+# Local MCP / brainstorm runtime state
+.playwright-mcp/
+.superpowers/
+
+# Device backups, ROMs, and oversized upstream archive/image (>100 MB GitHub limit)
+backups/
+roms/
+amonet-crown-v2.0.2.zip
+amonet-crown-v2.0.2/amonet/bin/fastbrick.img
+
+# Personal photos (never commit)
+starter-photos/
+Photo Critique /
+
+# Redundant Finder archive of hardware/dock/
+subwayguide/hardware/dock.zip

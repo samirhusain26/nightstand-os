@@ -1,0 +1,21 @@
+RoboEyes © Dennis Hoelscher, FluxGarage, GPL-3.0
+
+The mascot eyes (RoboEyes.java) are a Java port of FluxGarage RoboEyes for OLED
+Displays V 1.1.1, https://github.com/FluxGarage/RoboEyes
+(tag v1.1.1, commit 5af9325b070714b3af323f85f4055516b114e765).
+
+Copyright (C) 2024-2025 Dennis Hoelscher
+www.fluxgarage.com
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.

@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'nyc.subway.board'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'nyc.subway.board'
+        minSdk 30
+        targetSdk 35
+        versionCode 10
+        versionName '2.1.0'
+        // The Echo is 32-bit ARM. build-emulator.sh passes arm64-v8a for the emulator, which runs no 32-bit apps.
+        ndk { abiFilters project.findProperty('subwayboardAbi') ?: 'armeabi-v7a' }
+    }
+
+    sourceSets {
+        main.manifest.srcFile '../src/main/AndroidManifest.xml'
+        main.java.srcDirs = ['../src/main/java', '../src/android/java']
+        main.res.srcDirs = ['../src/main/res']
+        main.assets.srcDir layout.buildDirectory.dir('generated/catalogAssets')
+    }
+
+    lint {
+        // android/lint.sh: host tests run at SDK 35 and miss calls newer than the Echo's API 30.
+        checkOnly 'NewApi'
+        abortOnError true
+    }
+
+    buildTypes {
+        // The release script signs the assembled APK and verifies the recipient's certificate.
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.11'
+        buildPython(System.getenv('CHAQUOPY_BUILD_PYTHON') ?: 'python3.11')
+        pip {
+            install '-r', '../../server/requirements.txt'
+            install 'certifi==2026.11.20'
+            install 'tzdata==2026.6'
+        }
+    }
+    sourceSets {
+        main {
+            srcDir '../src/main/python'
+            srcDir layout.buildDirectory.dir('generated/chaquopy/main')
+        }
+    }
+}
+
+tasks.register('stageStationCatalog', Sync) {
+    from('../../server/stations.json')
+    from('../../server/trip_data/trip_direction_overrides.json')
+    into(layout.buildDirectory.dir('generated/catalogAssets'))
+}
+
+tasks.register('stageServerPython', Sync) {
+    from('../../server') {
+        exclude 'test_*.py', 'requirements.txt', 'stations.json', 'subway-board.service'
+    }
+    into(layout.buildDirectory.dir('generated/chaquopy/main'))
+}
+
+tasks.named('preBuild').configure {
+    dependsOn 'stageStationCatalog', 'stageServerPython'
+}
+
+tasks.matching { it.name.endsWith('PythonSources') }.configureEach {
+    dependsOn 'stageServerPython'
+}
+
+tasks.matching { it.name.endsWith('Assets') && it.name != 'stageStationCatalog' }.configureEach {
+    dependsOn 'stageStationCatalog'
+}
+
