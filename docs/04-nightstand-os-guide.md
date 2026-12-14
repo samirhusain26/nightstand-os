@@ -1,10 +1,10 @@
 # Step 4 — Installing & Using Nightstand OS
 
-**Nightstand OS** (package `nyc.subway.board`, APK `SubwayBoard.apk`) replaces stock Android's launcher with a calm, low-memory (~120 MB RAM all night), touch-first bedside operating system built specifically for the Echo Show 8's `1280 × 800` landscape display.
+**Nightstand OS** (package `os.nightstand.app`, APK `NightstandOS.apk`) replaces stock Android's launcher with a calm, low-memory (~120 MB RAM all night), touch-first bedside operating system built specifically for the Echo Show 8's `1280 × 800` landscape display.
 
 It runs completely locally on the Echo — an embedded Python 3.11 service inside the APK fetches live transit and weather directly over HTTPS, photos upload straight from your phone over local Wi-Fi via QR code, sleep sounds and the NYC basemap are bundled offline, and Govee room lights are controlled over local Wi-Fi UDP. **No cloud account, companion phone app, or home server is required.**
 
-![Nightstand OS Home Screen](../subwayguide/docs/qa/echo/home.png)
+![Nightstand OS Home Screen](../nightstand/docs/qa/echo/home.png)
 
 ---
 
@@ -12,20 +12,20 @@ It runs completely locally on the Echo — an embedded Python 3.11 service insid
 
 You do **not** need Android Studio or a build toolchain to install Nightstand OS.
 
-1. Download **`SubwayBoard.apk`** from the [latest GitHub Release](https://github.com/samirhusain26/nightstand-os/releases/latest).
+1. Download **`NightstandOS.apk`** from the [latest GitHub Release](https://github.com/samirhusain26/nightstand-os/releases/latest).
 2. Connect to your unlocked Echo Show 8 running LineageOS 18.1 (over USB or Wi-Fi `adb connect <echo-ip>:5555`).
 3. Install the APK, set Nightstand OS as the default Home screen, and grant its two runtime permissions:
 
 ```bash
-adb install -r SubwayBoard.apk
-adb shell cmd package set-home-activity nyc.subway.board/.MainActivity
-adb shell cmd notification allow_listener nyc.subway.board/nyc.subway.board.MediaWatcher
-adb shell pm grant nyc.subway.board android.permission.RECORD_AUDIO
+adb install -r NightstandOS.apk
+adb shell cmd package set-home-activity os.nightstand.app/.MainActivity
+adb shell cmd notification allow_listener os.nightstand.app/os.nightstand.app.MediaWatcher
+adb shell pm grant os.nightstand.app android.permission.RECORD_AUDIO
 ```
 
 4. Launch it immediately (or tap the Home button / reboot):
 ```bash
-adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n nyc.subway.board/.MainActivity
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n os.nightstand.app/.MainActivity
 ```
 
 ### Permissions Explained Transparently
@@ -62,11 +62,11 @@ Swipe left and right across four main pages — **Home**, **Subway**, **Music**,
 
 | | |
 | --- | --- |
-| ![Subway departure board with offline NYC map and Citi Bike](../subwayguide/docs/qa/echo/subway.png) | ![Music page with sleep timer and six sleep sounds](../subwayguide/docs/qa/echo/music.png) |
+| ![Subway departure board with offline NYC map and Citi Bike](../nightstand/docs/qa/echo/subway.png) | ![Music page with sleep timer and six sleep sounds](../nightstand/docs/qa/echo/music.png) |
 | **Subway / PATH Board & Offline Map** | **Music, Podcasts & Built-In Sleep Sounds** |
-| ![Clock page with alarms, timer, Find my phone and Night light](../subwayguide/docs/qa/echo/clock.png) | ![Sunrise alarm rising from deep red through warm amber](../subwayguide/docs/qa/echo/alarm.png) |
+| ![Clock page with alarms, timer, Find my phone and Night light](../nightstand/docs/qa/echo/clock.png) | ![Sunrise alarm rising from deep red through warm amber](../nightstand/docs/qa/echo/alarm.png) |
 | **Alarms, Timer & Bedside Shortcuts** | **Gentle Sunrise Alarm & Dawn Birdsong** |
-| ![Full-screen animated RoboEyes mascot](../subwayguide/docs/qa/echo/mascot.png) | ![Ultra-dim bedside night clock](../subwayguide/docs/qa/echo/bedside.png) |
+| ![Full-screen animated RoboEyes mascot](../nightstand/docs/qa/echo/mascot.png) | ![Ultra-dim bedside night clock](../nightstand/docs/qa/echo/bedside.png) |
 | **Animated RoboEyes Mascot** | **Ultra-Dim Bedside Night Clock** |
 
 ### Home Screen & Local QR Photo Frame
@@ -81,7 +81,7 @@ Swipe left and right across four main pages — **Home**, **Subway**, **Music**,
 - **Offline NYC basemap:** Multi-scale geographic map bundled inside the APK (switches automatically between cream day mode and dark navy night mode) showing nearby stops or full route + the **two nearest Citi Bike docks** via live GBFS.
 - **Optional departure chime:** Opt-in gentle chimes at 2 minutes and 30 seconds before it's time to leave during configured commute hours.
 
-![PATH departure board with service notice and offline map](../subwayguide/docs/qa/trips/trips-path-board.png)
+![PATH departure board with service notice and offline map](../nightstand/docs/qa/trips/trips-path-board.png)
 
 ### Music, Podcasts & Six Sleep Sounds
 - Controls active playback from **YouTube Music**, **Bluetooth audio** (phone → Echo speakers), or other media apps with album-art backdrops and a **sleep timer** (`15`, `30`, `45`, `60`, or `90` min with smooth volume fade and automatic pause).
@@ -108,7 +108,7 @@ Swipe left and right across four main pages — **Home**, **Subway**, **Music**,
 
 | | |
 | --- | --- |
-| ![Night light screen with Night, Read, Wind down and Breathe modes](../subwayguide/docs/qa/light/echo-light-four-words.png) | ![Rooms panel controlling local Govee Wi-Fi lights](../subwayguide/docs/qa/lights/lights-rooms-panel.png) |
+| ![Night light screen with Night, Read, Wind down and Breathe modes](../nightstand/docs/qa/light/echo-light-four-words.png) | ![Rooms panel controlling local Govee Wi-Fi lights](../nightstand/docs/qa/lights/lights-rooms-panel.png) |
 
 ### Animated RoboEyes Mascot & Daily Schedule
 - **RoboEyes** (Java port of Dennis Hoelscher / FluxGarage's GPL-3.0 RoboEyes) sit in a compact glass capsule in the top bar: they blink, glance around, bop to audio output, and shift subtly between moods (*sleepy* around bedtime, *pleased* when it's time to leave, *squinting* in rain/snow). Tap them for full-screen eyes; toggle moods or colors (*Midnight*, *Amber*, *Sage*, *Plum*) in **Settings → Eyes**.
@@ -118,7 +118,7 @@ Swipe left and right across four main pages — **Home**, **Subway**, **Music**,
 
 ## 4. Updating Nightstand OS Over Wi-Fi
 
-Once Nightstand OS `2.1.0+` is installed, future updates require **no cables or computer**:
+Once Nightstand OS `3.0.0+` is installed, future updates require **no cables or computer**. (An Echo on 2.1.0 or earlier, when the app was called Subway Board, needs 3.0.0 installed once by cable or Wi-Fi: see [the app README](../nightstand/README.md#update-the-app).)
 
 1. Tap the **gear icon** → **About & update** → **Update app** → **Download latest update**.
 2. Once downloaded from [GitHub Releases](https://github.com/samirhusain26/nightstand-os/releases/latest), tap **Install update** and confirm Android's prompt.
@@ -130,7 +130,7 @@ Once Nightstand OS `2.1.0+` is installed, future updates require **no cables or 
 
 ## 5. Building & Testing from Source (Developers)
 
-All app source code lives under [`subwayguide/`](../subwayguide/). See [`subwayguide/README.md`](../subwayguide/README.md) for deep technical details on the embedded Python feed API, offline map schema, and verification harness.
+All app source code lives under [`nightstand/`](../nightstand/). See [`nightstand/README.md`](../nightstand/README.md) for deep technical details on the embedded Python feed API, offline map schema, and verification harness.
 
 ### Build Prerequisites
 - **JDK 17 or 21** (Homebrew `openjdk@17` on macOS — JDK 25+ is rejected by Gradle/AGP 8.5.2)
@@ -142,7 +142,7 @@ All app source code lives under [`subwayguide/`](../subwayguide/). See [`subwayg
 `android/build.sh` verifies the official release signing certificate so OTA updates match existing installs. If you are building your own modified APK, build and sign a debug or custom release APK with Gradle:
 
 ```bash
-cd subwayguide/android
+cd nightstand/android
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home   # adjust for Linux/your JDK 17 path
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools                  # adjust for your Android SDK path
 export CHAQUOPY_BUILD_PYTHON="$(uv python find 3.11)"
@@ -152,10 +152,10 @@ export CHAQUOPY_BUILD_PYTHON="$(uv python find 3.11)"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-*(Note: To run on an **x86_64 or arm64 Android Emulator** instead of a 32-bit Echo Show 8, pass `-PsubwayboardAbi=arm64-v8a` or use `subwayguide/android/build-emulator.sh`.)*
+*(Note: To run on an **x86_64 or arm64 Android Emulator** instead of a 32-bit Echo Show 8, pass `-PnightstandAbi=arm64-v8a` or use `nightstand/android/build-emulator.sh`.)*
 
 ### Run the Test & Lint Suites
-From inside `subwayguide/`:
+From inside `nightstand/`:
 
 ```bash
 # 1. Python feed service tests (MTA, PATH, NWS, Citi Bike, HTTP)
@@ -175,10 +175,10 @@ bash docs/qa/host/run.sh /tmp/nightstand-qa
 ```
 
 ### Wireless Development Push Script
-To iterate rapidly over Wi-Fi ADB (`persist.adb.tcp.port=5555`), save your Echo's LAN IP to `~/.local/share/subwayguide/echo-host` (or export `ECHO_HOST=<ip>`) and run:
+To iterate rapidly over Wi-Fi ADB (`persist.adb.tcp.port=5555`), save your Echo's LAN IP to `~/.local/share/nightstand/echo-host` (or export `ECHO_HOST=<ip>`) and run:
 
 ```bash
-cd subwayguide
+cd nightstand
 android/push.sh path/to/your.apk
 ```
 
@@ -191,4 +191,4 @@ If you tested an Echo Show 8 with your own Google account or photos before gifti
 1. **Remove your Google account first:** **Settings → Device → All Android settings → Passwords & accounts → Google → Remove** *(prevents Android Factory Reset Protection lockouts!)*.
 2. **Factory reset in TWRP:** Reboot to TWRP (`adb reboot recovery`, or hold **Volume Up `+`** at power-on) → **Wipe → Factory Reset**. This wipes `/data` (apps, photos, settings) while leaving LineageOS and MindTheGapps intact in `/system`.
 3. **Reboot**, re-enable **ADB over network** (Developer options) or run `adb shell setprop persist.adb.tcp.port 5555` over USB, verify timezone, and re-run the 4 install commands from **Section 1**.
-4. Optionally pre-load a folder of starter photos over USB/Wi-Fi ADB with `subwayguide/tools/push_starter_photos.sh /path/to/photos`.
+4. Optionally pre-load a folder of starter photos over USB/Wi-Fi ADB with `nightstand/tools/push_starter_photos.sh /path/to/photos`.

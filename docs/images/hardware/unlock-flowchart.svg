@@ -97,7 +97,7 @@
   <rect class="card card-purple" x="76" y="618" width="968" height="98" rx="12"/>
   <rect x="94" y="632" width="74" height="22" rx="6" fill="#a78bfa"/>
   <text x="131" y="647" text-anchor="middle" class="tag">STEP 4</text>
-  <text x="180" y="649" class="h">Install Nightstand OS (SubwayBoard.apk) &amp; Set as Home Screen</text>
-  <text x="94" y="674" class="code">adb install -r SubwayBoard.apk  •  set-home-activity  •  allow_listener MediaWatcher  •  grant RECORD_AUDIO</text>
+  <text x="180" y="649" class="h">Install Nightstand OS (NightstandOS.apk) &amp; Set as Home Screen</text>
+  <text x="94" y="674" class="code">adb install -r NightstandOS.apk  •  set-home-activity  •  allow_listener MediaWatcher  •  grant RECORD_AUDIO</text>
   <text x="94" y="698" class="b">→ Upload photos via phone QR code • Configure alarms, transit &amp; Govee lights • Future updates install over Wi-Fi</text>
 </svg>

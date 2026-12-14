@@ -5,9 +5,9 @@ Turn a locked-down **Amazon Echo Show 8 (1st Gen, 2019, `crown`, model `C7H6N3`)
 This repository contains **everything needed from start to finish**:
 - Complete bootloader unlock guides & macOS/Linux tooling — covering **both** the software-only `fastbrick` path (unpatched Fire OS ≤ `6574.1`) **and** the illustrated disassembly + **MediaTek BootROM (`TP30`)** hardware unlock for patched 2026+ bootloaders (`6575.1+`)
 - Stock Fire OS backup, TWRP recovery, and LineageOS 18.1 + optional GApps installation runbooks
-- Full **Nightstand OS** Android app source (`subwayguide/`), embedded Python 3.11 transit/weather feed service, offline NYC map generator, test suites, and prebuilt [GitHub Releases](https://github.com/samirhusain26/nightstand-os/releases/latest)
+- Full **Nightstand OS** Android app source (`nightstand/`), embedded Python 3.11 transit/weather feed service, offline NYC map generator, test suites, and prebuilt [GitHub Releases](https://github.com/samirhusain26/nightstand-os/releases/latest)
 
-![Nightstand OS Home Screen](subwayguide/docs/qa/echo/home.png)
+![Nightstand OS Home Screen](nightstand/docs/qa/echo/home.png)
 
 ---
 
@@ -23,8 +23,8 @@ This repository contains **everything needed from start to finish**:
 
 | | | |
 | --- | --- | --- |
-| ![Subway and PATH board](subwayguide/docs/qa/echo/subway.png) | ![Music and sleep sounds](subwayguide/docs/qa/echo/music.png) | ![Clock, alarms and timer](subwayguide/docs/qa/echo/clock.png) |
-| ![Sunrise alarm](subwayguide/docs/qa/echo/alarm.png) | ![Night light modes](subwayguide/docs/qa/light/echo-light-four-words.png) | ![Govee room lights panel](subwayguide/docs/qa/lights/lights-rooms-panel.png) |
+| ![Subway and PATH board](nightstand/docs/qa/echo/subway.png) | ![Music and sleep sounds](nightstand/docs/qa/echo/music.png) | ![Clock, alarms and timer](nightstand/docs/qa/echo/clock.png) |
+| ![Sunrise alarm](nightstand/docs/qa/echo/alarm.png) | ![Night light modes](nightstand/docs/qa/light/echo-light-four-words.png) | ![Govee room lights panel](nightstand/docs/qa/lights/lights-rooms-panel.png) |
 
 ---
 
@@ -54,7 +54,7 @@ Follow the guides in order — whether your Echo has an older unpatched bootload
 | **1** | **[Hardware Check & Software Unlock (`fastbrick`)](docs/01-unlock-overview.md)** | Verify model `C7H6N3` (`CROWN`), install `adb`/`fastboot`, check `lk_build_desc` in stock Fastboot, and run the 60-second software unlock if on Fire OS ≤ `6574.1`. |
 | **2** | **[Disassembly & BootROM (`TP30`) Hardware Unlock](docs/02-disassembly-and-brom-unlock.md)** | *Required for patched Fire OS `6575.1+` (2026 LK).* Illustrated teardown with annotated photos, `TP30 ↔ GND` macro guide, non-destructive BROM probe, macOS/Linux `bootrom-step`, TWRP flash, and reassembly. |
 | **3** | **[Stock Backup, LineageOS 18.1 & Optional GApps](docs/03-lineageos-and-gapps.md)** | Back up every unique stock Fire OS partition with SHA-256 verification, flash debloated LineageOS 18.1 + optional 32-bit ARM MindTheGapps, and enable cable-free Wi-Fi ADB (`5555`). |
-| **4** | **[Installing & Using Nightstand OS](docs/04-nightstand-os-guide.md)** | Install `SubwayBoard.apk` from Releases (or build from source), set as Home screen, grant permissions, tour every screen & setting, and run the test suites. |
+| **4** | **[Installing & Using Nightstand OS](docs/04-nightstand-os-guide.md)** | Install `NightstandOS.apk` from Releases (or build from source), set as Home screen, grant permissions, tour every screen & setting, and run the test suites. |
 | **?** | **[Troubleshooting Guide](docs/troubleshooting.md)** | BROM not enumerating, macOS `AppleUSBCDC` ZLP hang, black screen after reassembly, TWRP USB disconnecting after ~13 s (MT8163 `USB_IDDIG` grounded ID-pin workaround), photo QR & Govee tips. |
 
 ### Sneak Peek: Hardware BootROM (`TP30`) Unlock Guide
@@ -63,13 +63,13 @@ On units with patched 2026+ bootloaders, `TP30` sits exposed on the underside of
 ![BootROM TP30 and GND Annotated Board Guide](docs/images/hardware/06-tp30-brom-guide.png)
 
 ### Quick Install (Already Unlocked & Running LineageOS 18.1?)
-Download **`SubwayBoard.apk`** from the [latest release](https://github.com/samirhusain26/nightstand-os/releases/latest) and run:
+Download **`NightstandOS.apk`** from the [latest release](https://github.com/samirhusain26/nightstand-os/releases/latest) and run:
 
 ```bash
-adb install -r SubwayBoard.apk
-adb shell cmd package set-home-activity nyc.subway.board/.MainActivity
-adb shell cmd notification allow_listener nyc.subway.board/nyc.subway.board.MediaWatcher
-adb shell pm grant nyc.subway.board android.permission.RECORD_AUDIO
+adb install -r NightstandOS.apk
+adb shell cmd package set-home-activity os.nightstand.app/.MainActivity
+adb shell cmd notification allow_listener os.nightstand.app/os.nightstand.app.MediaWatcher
+adb shell pm grant os.nightstand.app android.permission.RECORD_AUDIO
 ```
 
 *(Why `RECORD_AUDIO`? Android requires it to attach a `Visualizer` to the speaker output mix for the music-reactive eyes; the microphone is never opened. See [Step 4 §1](docs/04-nightstand-os-guide.md#permissions-explained-transparently).)*
@@ -91,7 +91,7 @@ adb shell pm grant nyc.subway.board android.permission.RECORD_AUDIO
 │   ├── troubleshooting.md                 # USB, BROM, TWRP ID-pin host-switch & runtime fixes
 │   └── images/hardware/                   # Annotated Echo Show 8 teardown photos & SVG wiring/flow diagrams
 ├── amonet-crown-v2.0.2/                   # MT8163 bootloader unlock payload, TWRP 3.7.0_9-0 & macOS/Linux scripts
-└── subwayguide/                           # Nightstand OS Android app & embedded Python service
+└── nightstand/                           # Nightstand OS Android app & embedded Python service
     ├── README.md                          # App architecture, feed API, build & test reference
     ├── android/                           # Native Android 11+ Java views, Chaquopy Gradle build, policy tests & lint
     ├── server/                            # Embedded Python 3.11 MTA / PATH / Citi Bike / NWS feed service + tests
@@ -119,4 +119,4 @@ This project stands on the shoulders of an awesome open-source hardware-hacking 
 
 ## License
 
-Nightstand OS is free software licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party components, ROMs, fonts, icons, and audio files remain under their respective licenses as documented in [CREDITS.md](CREDITS.md) and [`subwayguide/android/src/main/res/raw/`](subwayguide/android/src/main/res/raw/).
+Nightstand OS is free software licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party components, ROMs, fonts, icons, and audio files remain under their respective licenses as documented in [CREDITS.md](CREDITS.md) and [`nightstand/android/src/main/res/raw/`](nightstand/android/src/main/res/raw/).

@@ -148,9 +148,9 @@ If either hash differs, re-flash TWRP via Fastboot (`./fastboot-step-macos.sh` o
 ### Music Page Doesn't Show What's Playing
 - Grant Android's notification-listener access once via ADB:
   ```bash
-  adb shell cmd notification allow_listener nyc.subway.board/nyc.subway.board.MediaWatcher
+  adb shell cmd notification allow_listener os.nightstand.app/os.nightstand.app.MediaWatcher
   ```
-  Or tap the prompt directly on the Music page to open Android's Notification access screen and enable **Subway Board**.
+  Or tap the prompt directly on the Music page to open Android's Notification access screen and enable **Nightstand OS**.
 
 ### Govee Room Lights Don't Appear When Searching
 1. Open the official **Govee Home** app on your phone, open each light's device settings, and turn **LAN Control** ON.
