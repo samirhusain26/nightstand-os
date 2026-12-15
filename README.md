@@ -2,6 +2,8 @@
 
 Turn a locked-down **Amazon Echo Show 8 (1st Gen, 2019, `crown`, model `C7H6N3`)** into a private, ad-free, local-first bedside smart display running **LineageOS 18.1 (Android 11)** and **Nightstand OS** — complete with personal photos behind frosted glass, a gentle sunrise & birdsong alarm, warm bedside night light, six sleep sounds, animated RoboEyes, direct Wi-Fi Govee room-light control, and an offline-capable NYC Subway / PATH / Citi Bike departure board.
 
+**Project page and illustrated guides:** [Nightstand OS on samirhusain.info](https://www.samirhusain.info/artifacts/echo-show-bedside) · [Build guide: LineageOS and Nightstand OS on an Echo Show 8](https://www.samirhusain.info/blog/echo-show-8-lineageos-nightstand-os-guide) · [Hardware unlock photo guide (TP30)](https://www.samirhusain.info/blog/echo-show-8-tp30-bootrom-unlock)
+
 This repository contains **everything needed from start to finish**:
 - Complete bootloader unlock guides & macOS/Linux tooling — covering **both** the software-only `fastbrick` path (unpatched Fire OS ≤ `6574.1`) **and** the illustrated disassembly + **MediaTek BootROM (`TP30`)** hardware unlock for patched 2026+ bootloaders (`6575.1+`)
 - Stock Fire OS backup, TWRP recovery, and LineageOS 18.1 + optional GApps installation runbooks
